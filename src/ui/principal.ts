@@ -85,12 +85,17 @@ async function comoImagen(f: File) {
 }
 const bytes = async (f: File) => new Uint8Array(await (esFoto(f) ? await aPNG(f) : f).arrayBuffer());
 
+/** La primera vez se descarga el motor: si tarda, se avisa para que no parezca dañado. */
+async function conAviso<T>(p: Promise<T>): Promise<T> {
+  let quitar = () => {}; const t = setTimeout(() => { quitar = avisar('Preparando el editor. La primera vez puede tardar un poco…', { fijo: true }); }, 900);
+  try { return await p; } finally { clearTimeout(t); quitar(); }
+}
 async function abrir(f: File) {
   if (!await terminarEdicion()) return;
   if (estado.sucio && !await dialogo('Tienes cambios sin descargar', [el('p', {}, `Si abres otro archivo se pierden los cambios de «${estado.nombre}».`)], [{ texto: 'Abrir de todos modos', clase: 'peligro', valor: () => true }])) return;
   try {
     const d = await bytes(f); let info: InfoDoc | null = null, clave: string | undefined;
-    while (!info) try { info = await abrirDoc(d, esFoto(f), clave); } catch (e) {
+    while (!info) try { info = await conAviso(abrirDoc(d, esFoto(f), clave)); } catch (e) {
       if (!(e instanceof FaltaClave)) throw e;
       const c = await pedirTexto('Este PDF tiene clave', e.incorrecta ? 'Esa clave no es correcta. Inténtalo otra vez.' : 'Escríbela para abrirlo.', '', 'password'); if (c === null) return; clave = c;
     }

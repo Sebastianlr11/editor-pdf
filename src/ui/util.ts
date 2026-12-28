@@ -13,15 +13,15 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<
   for (const h of hijos) if (h) e.append(h);
   return e;
 }
-export function avisar(texto: string, op: { error?: boolean; boton?: string; alPulsar?: () => void; dura?: number } = {}) {
+export function avisar(texto: string, op: { error?: boolean; boton?: string; alPulsar?: () => void; dura?: number; fijo?: boolean } = {}) {
   const quitar = () => caja.remove();
-  const caja = el('div', { className: op.error ? 'error' : '' }, el('span', {}, texto),
+  const caja = el('div', { className: op.error ? 'error' : op.fijo ? 'fijo' : '' }, el('span', {}, texto),
     op.boton ? el('button', { onclick: () => { quitar(); op.alPulsar?.(); } }, op.boton) : null);
   // Solo quedan a la vista los últimos avisos, para no tapar el documento.
   const a = $('avisos'); for (const v of [...a.children]) if (!v.className && !v.querySelector('button')) v.remove();
-  while (a.children.length > 2) a.firstChild!.remove();
+  for (const v of [...a.children].filter(x => x.className !== 'fijo').slice(0, -2)) v.remove();
   a.append(caja);
-  setTimeout(quitar, op.dura ?? (op.error || op.boton ? 9000 : 4500));
+  if (!op.fijo) setTimeout(quitar, op.dura ?? (op.error || op.boton ? 9000 : 4500));
   return quitar;
 }
 export const fallo = (e: unknown) => { console.error(e); avisar(e instanceof Error ? e.message : String(e), { error: true }); };

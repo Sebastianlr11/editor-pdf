@@ -34,7 +34,8 @@ export const refrescarCapas = () => { for (const v of vistas) { v.pintada = v.pi
 
 // Mientras se dibuja o arrastra con el ratón, la capa no se cambia: se perdería el trazo.
 let gesto: Promise<void> | null = null, soltar: () => void = () => {};
-const terminaGesto = () => { const f = soltar; soltar = () => {}; if (gesto) setTimeout(() => { gesto = null; f(); }); };
+let cerrando: Promise<void> | null = null;
+const terminaGesto = () => { const g = gesto, f = soltar; if (!g || cerrando === g) return; cerrando = g; setTimeout(() => { if (gesto === g) gesto = null; f(); }); };
 $('visor').addEventListener('pointerdown', e => { const t = e.target as HTMLElement; if (e.button || gesto || !t.closest('.capa') || t.closest('.campo,.escribiendo')) return; gesto = new Promise(r => { soltar = r; }); }, true);
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, terminaGesto, true);
 addEventListener('pointermove', e => { if (gesto && !e.buttons) terminaGesto(); }, true);
