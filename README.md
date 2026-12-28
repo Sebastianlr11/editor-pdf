@@ -63,7 +63,7 @@ Las pruebas usan letras de macOS.
 | `servidor` | Servidor local, que solo responde a tu computador |
 | `pruebas` | Pruebas del motor y de la pantalla |
 
-Cada cambio en `main` pasa por las pruebas y, si todas pasan, se publica en GitHub Pages.
+Con cada cambio en `main`, GitHub usa la versión web en Chrome y, si todo pasa, la publica en GitHub Pages. Las pruebas completas en macOS corren aparte.
 
 ## Licencia
 
