@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor PDF</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h14l7 7v21H6z' fill='%231d3fbb'/%3E%3Cpath d='M20 2v7h7z' fill='%23a9baf5'/%3E%3Cpath d='M10 23c3-7 4-7 5-3s2 3 7-2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/ui/estilo.css">
+</head>
+<body>
+<header id="barra">
+  <button id="b-abrir" class="btn">Abrir</button>
+  <strong id="nombre"></strong>
+  <span class="grupo con-doc">
+    <button id="b-deshacer" class="btn" title="Deshacer (⌘Z)">Deshacer</button>
+    <button id="b-rehacer" class="btn" title="Rehacer (⇧⌘Z)">Rehacer</button>
+  </span>
+  <span class="hueco"></span>
+  <span class="grupo con-doc">
+    <button id="b-menos" class="btn" aria-label="Alejar">−</button><output id="zoom">100 %</output><button id="b-mas" class="btn" aria-label="Acercar">+</button>
+  </span>
+  <button id="b-guardar" class="btn fuerte con-doc">Descargar PDF</button>
+</header>
+<nav id="herramientas" class="con-doc" aria-label="Herramientas"></nav>
+<div id="opciones" class="con-doc"></div>
+<main id="cuerpo">
+  <aside id="lateral" class="con-doc" aria-label="Páginas">
+    <div id="acciones"></div>
+    <ol id="miniaturas"></ol>
+  </aside>
+  <section id="visor" tabindex="-1"></section>
+  <section id="inicio">
+    <svg viewBox="0 0 320 220" aria-hidden="true"><path d="M70 14h130l46 46v146H70z" fill="#fff"/><path d="M200 14v46h46z" fill="#b9c6f6"/><path d="M96 82h122M96 100h122M96 118h84" stroke="#c9cedb" stroke-width="7" stroke-linecap="round"/><path d="M98 172c16-34 27-36 27-15 0 17 12 14 20-3 4 16 11 17 20 5s18-7 40-9" fill="none" stroke="#1d3fbb" stroke-width="5" stroke-linecap="round"/></svg>
+    <h1>Abre un PDF para empezar</h1>
+    <p>Arrástralo hasta aquí o búscalo en tu computador. También sirven fotos JPG o PNG.</p>
+    <button id="b-inicio" class="btn fuerte grande">Elegir archivo</button>
+    <p class="nota">Tus archivos se quedan en este computador: la app no los envía a internet.</p>
+  </section>
+</main>
+<div id="avisos" role="status" aria-live="polite"></div>
+<input type="file" id="archivo" accept="application/pdf,image/png,image/jpeg,image/webp" hidden>
+<script type="module" src="/src/ui/principal.ts"></script>
+</body>
+</html>

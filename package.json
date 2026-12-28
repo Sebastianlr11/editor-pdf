@@ -1,0 +1,40 @@
+{
+  "name": "editor-pdf",
+  "version": "1.0.0",
+  "description": "Editor de PDF completo que funciona en tu navegador, sin subir tus archivos a internet",
+  "scripts": {
+    "dev": "npm run ocr && vite",
+    "build": "npm run ocr && tsc -p . && vite build",
+    "start": "node servidor/servir.mjs",
+    "test": "vitest run",
+    "ocr": "node servidor/copiar-ocr.mjs",
+    "test:pantalla": "node pruebas/pantalla.mjs 1 & a=$!; node pruebas/pantalla.mjs 2 & b=$!; node pruebas/pantalla.mjs 3; c=$?; wait $a && wait $b && exit $c",
+    "build:web": "npm run ocr && tsc -p . && vite build --mode web"
+  },
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/spa": "^1.0.0",
+    "fflate": "^0.8.4",
+    "mupdf": "^1.28.6",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "author": "Sebastian Lopez",
+  "homepage": "https://sebastianlr11.github.io/editor-pdf/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sebastianlr11/editor-pdf.git"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
